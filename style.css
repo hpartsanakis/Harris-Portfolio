@@ -140,11 +140,27 @@ main {
   transition: color 0.2s ease;
 }
 
+.nav-list a.active {
+  color: var(--text);
+}
+
 .nav-list a:hover,
 .nav-list a:focus-visible {
   color: var(--text);
 }
 
+.hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
 /* =========================
    HERO
 ========================= */
@@ -195,7 +211,9 @@ main {
   border-radius: 999px;
   border: 1px solid var(--border);
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease,
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
     border-color 0.2s ease;
 }
 
@@ -273,7 +291,9 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, background-color 0.2s ease,
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
     border-color 0.2s ease;
 }
 
@@ -338,7 +358,9 @@ main {
   color: var(--text);
   font-weight: 600;
   border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .contact-links a:hover,
