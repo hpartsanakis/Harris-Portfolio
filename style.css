@@ -20,6 +20,9 @@ ul {
   margin: 0;
 }
 
+body {
+  transition: background 0.3s ease;
+}
 ul {
   padding: 0;
   list-style: none;
@@ -33,6 +36,7 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+  transition: all;
 }
 
 /* =========================
@@ -70,7 +74,7 @@ main {
 }
 
 .section {
-  padding: 4rem 0;
+  padding: 5rem 0;
 }
 
 .section-inner {
@@ -107,6 +111,7 @@ main {
   backdrop-filter: blur(12px);
   background: rgba(11, 15, 25, 0.82);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
 }
 
 .header-inner {
@@ -118,9 +123,8 @@ main {
 }
 
 .logo {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #6ea8fe, #9b8cff);
+  -webkit-text-fill-color: transparent;
 }
 
 .main-nav {
@@ -184,6 +188,7 @@ main {
 .hero-title {
   max-width: 12ch;
   font-size: clamp(2.2rem, 8vw, 4.8rem);
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
@@ -191,7 +196,8 @@ main {
 .hero-text {
   max-width: 60ch;
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
 }
 
 .hero-actions {
@@ -211,6 +217,8 @@ main {
   border-radius: 999px;
   border: 1px solid var(--border);
   font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
@@ -226,6 +234,7 @@ main {
   background: var(--accent);
   color: #08101d;
   border-color: transparent;
+  box-shadow: 0 8px 20px rgba(110, 168, 254, 0.4);
 }
 
 .btn-primary:hover,
@@ -254,11 +263,13 @@ main {
 }
 
 .skill-card {
-  padding: 1.25rem;
-  background: rgba(21, 28, 44, 0.8);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  transition: all;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
 .skill-card h3 {
@@ -333,9 +344,25 @@ main {
 }
 
 .project-links a {
+  position: relative;
   font-weight: 600;
   color: var(--text);
   transition: color 0.2s ease;
+}
+
+.project-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.project-links a:hover::after {
+  width: 100%;
 }
 
 .project-links a:hover,
@@ -422,7 +449,7 @@ main {
 ========================= */
 @media (min-width: 1024px) {
   .section {
-    padding: 5.5rem 0;
+    padding: 7rem 0;
   }
 
   .hero {
